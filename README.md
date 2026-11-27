@@ -2,7 +2,7 @@
 
 ### Scientific Visualization and Electronic Structure Plotting for VASP and Quantum ESPRESSO
 
-VQViP is an independent scientific visualization and analysis platform developed for atomic-scale materials modeling and electronic structure calculations. It provides an integrated graphical environment for visualizing and manipulating atomic structures, analyzing electronic structure properties, editing scientific plots, and generating publication-quality figures from VASP and Quantum ESPRESSO simulation data.
+VQViP is an independent scientific visualization and analysis platform developed for atomic-scale materials modeling, electronic structure analysis, and publication-quality scientific plotting. It provides an integrated graphical environment for visualizing and manipulating atomic structures, analyzing electronic structure properties, editing scientific plots, and generating publication-quality figures from VASP and Quantum ESPRESSO simulation data.
 
 VQViP can be used as a standalone desktop application or in combination with VQkit, providing a unified workflow for computational materials science.
 
