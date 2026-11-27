@@ -1,58 +1,191 @@
-VQViP v1.0
-Scientific visualization and analysis platform for VASP and Quantum ESPRESSO
-VQViP is an independent desktop application for visualizing atomic structures, analyzing electronic and volumetric simulation data, editing scientific plots, and preparing publication-quality graphics. It can be used independently or launched from VQkit v1.5.
-Features
-Crystal and molecular structure visualization, atom editing, lattice and bonding controls, and coordination polyhedra.
-DOS, PDOS, and band-structure plotting, with Fermi-level alignment and manual axis ranges, labels, legends, curves, ticks, and borders.
-Charge density, charge-density difference (CDD), electron localization function (ELF), and imported real-space electronic fields.
-Bond-aligned analytical orbital representations and orbital-population analysis, including sigma/pi symmetry grouping from appropriate complete occupation matrices.
-AIMD trajectory, NEB, phonon and mechanical-property analysis; editable scientific plots and figure composition.
-Native scientific rendering using Kathir, with high-resolution PNG/TIFF image export.
-Kathir rendering engine
-Kathir (கதிர், formerly VQRender) is the official name of VQViP's integrated scientific rendering engine. The current engine is version 0.5.0. It combines analytic ray–primitive intersection for atomic spheres and bonds with triangle rasterization for meshes, including volumetric isosurfaces and coordination hulls. Orthographic and perspective views, depth-aware compositing, signed field isosurfaces, clipping, supersampling and tiled image export are supported. Optional ModernGL export is experimental; the native CPU renderer does not require a GPU.
-The renderer is available in the main structure viewer, volumetric workspace, publication rendering window and Figure Composer. Analytical orbital glyphs are schematic unless based on imported calculated fields; their phases and shapes alone do not establish bond strength or charge transfer. Original numerical data are retained during display processing.
-Downloads
-Download the compiled wheel from this repository's Releases page after v1.0 is published. The Python distribution name remains `vqvisual`, and the desktop application name is VQViP.
-The first Kathir-branded wheel is `vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl` (version 1.0, build 2).
-Installation requirements
-Linux x86_64, compatible with the binary's runtime libraries (not an audited manylinux wheel).
-CPython 3.13 and pip.
-A graphical desktop environment and compatible Qt runtime for interactive operation.
-Dependencies are declared in the wheel: NumPy, SciPy, Matplotlib, PySide6, scikit-image, Pillow, PyYAML and openpyxl. Optional VTK and GPU export dependencies are not necessary for native CPU rendering.
-Cython and a C/C++ compiler are not required for normal installation. Windows, macOS and other Python-version builds are not included in this release.
+# VQViP v1.0
+
+### Scientific Visualization and Electronic Structure Plotting for VASP and Quantum ESPRESSO
+
+VQViP is an independent scientific visualization and analysis platform developed for atomic-scale materials modeling and electronic structure calculations. It provides an integrated graphical environment for visualizing and manipulating atomic structures, analyzing electronic structure properties, editing scientific plots, and generating publication-quality figures from VASP and Quantum ESPRESSO simulation data.
+
+VQViP can be used as a standalone desktop application or in combination with VQkit, providing a unified workflow for computational materials science.
+
+## Key Features
+
+### 1. Atomic Structure Visualization
+
+- Interactive three-dimensional visualization of crystalline and molecular structures.
+- Atomic selection, deletion, replacement, and structural modification.
+- Customizable atomic colors, radii, bonds, and lattice parameters.
+- Unit-cell visualization and display controls.
+- Coordination polyhedra and crystallographic visualization.
+- Orthographic and perspective projections.
+- Customizable materials, lighting, and rendering settings.
+
+### 2. Electronic Structure Plotting
+
+- Electronic band structure.
+- Total density of states (DOS).
+- Projected density of states (PDOS).
+- Spin-resolved electronic structure visualization.
+- Orbital-resolved electronic structure analysis.
+- Fermi-level alignment and energy shifting.
+- Interactive editing of axis ranges, labels, legends, curves, ticks, and borders.
+- Customizable font styles, line widths, colors, and plot layouts.
+- Support for processed numerical data and supported simulation output files.
+
+### 3. Volumetric and Orbital Visualization
+
+- Electron density and charge density.
+- Charge-density difference (CDD).
+- Electron localization function (ELF).
+- Imported wavefunctions and real-space electronic fields.
+- Signed isosurfaces and clipping controls.
+- Atomic and bond-aligned analytical orbital representations.
+- Orbital-population analysis.
+- σ- and π-symmetry grouping using appropriate complete orbital occupation matrices.
+
+Analytical orbital representations are schematic unless derived from calculated electronic fields. Orbital shapes and phases alone do not establish bond strength or charge transfer.
+
+### 4. Scientific Data Analysis
+
+- Ab initio molecular dynamics (AIMD) trajectory visualization and analysis.
+- Nudged elastic band (NEB) energy profiles.
+- Phonon analysis.
+- Mechanical-property analysis.
+- Scientific data processing and editable graphical representations.
+
+### 5. Publication-Quality Graphics
+
+- High-resolution atomic structure rendering.
+- Customizable lighting and material properties.
+- Supersampling and tiled image export.
+- High-resolution PNG and TIFF export.
+- Interactive scientific plot customization.
+- Integrated Figure Composer for preparing multi-panel scientific figures.
+- CPU-based rendering without a dedicated GPU requirement.
+
+## Downloads
+
+VQViP installation packages are distributed through the GitHub Releases page.
+
+| Platform | Distribution | Status |
+|---|---|---|
+| Windows x64 | Standalone executable | Internal build generated; validation pending |
+| Linux x86_64 | Compiled Python wheel | Available |
+| macOS | Standalone application | Planned |
+
+## Installation
+
+### Windows
+
+For the Windows portable distribution:
+
+1. Download the Windows package from the Releases page when published.
+2. Extract the ZIP archive.
+3. Double-click `VQViP.exe` to launch the application.
+
+Keep the accompanying application files and `_internal` directory together with the executable.
+
+The standalone distribution is designed to operate without a separate Python, pip, or Conda installation.
+
+### Linux
+
+The current Linux distribution is available as a compiled Python wheel:
+
+`vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl`
+
+System requirements:
+
+- Linux x86_64 with compatible runtime libraries.
+- CPython 3.13 and pip.
+- A graphical desktop environment and compatible Qt runtime.
+
+Install VQViP:
+
 ```bash
 python -m pip install ./vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl
+```
+
+Check the installed version:
+
+```bash
 python -m vqvisual --version
 ```
-If an earlier VQViP 1.0 wheel is already installed, update it with:
-```bash
-python -m pip install --force-reinstall --no-deps ./vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl
-```
-Use `--no-deps` only when the existing installation's dependencies are already satisfied.
-Usage
-Launch the desktop application:
+
+Launch VQViP:
+
 ```bash
 vqvip
 ```
-Open a structure with the Kathir renderer:
+
+To upgrade an existing installation whose dependencies are already satisfied:
+
 ```bash
-vqvip --renderer kathir open POSCAR
+python -m pip install --force-reinstall --no-deps ./vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl
 ```
-Render an image without launching the desktop GUI:
+
+## Software Dependencies
+
+VQViP uses established scientific computing and graphical libraries, including:
+
+- NumPy
+- SciPy
+- Matplotlib
+- PySide6
+- scikit-image
+- Pillow
+- PyYAML
+- openpyxl
+
+Optional visualization and GPU acceleration libraries are not required for native CPU rendering.
+
+Cython and C/C++ compilers are not required for normal installation of the compiled Linux distribution.
+
+## Command-Line Usage
+
+Launch the graphical application:
+
+```bash
+vqvip
+```
+
+Generate a structure image without launching the graphical interface:
+
 ```bash
 vqvip render POSCAR --output structure.png
 ```
-The historical `--renderer vqrender` argument remains accepted for compatibility. Internal backend identifiers and module names are retained so existing integrations and project files do not need to change.
-VQkit integration
-VQViP v1.0 is compatible with the VQkit v1.5 build 2 integration. Install both wheels in the same Python environment, then run:
+
+## Integration with VQkit
+
+VQViP v1.0 is compatible with VQkit v1.5 build 2, enabling an integrated workflow for simulation preparation, post-processing, visualization, and scientific analysis.
+
+Install both Python distributions in the same environment to verify their integration:
+
 ```bash
 python -m vqkit check-vqvip
 ```
-VQkit and VQViP remain separately installable applications.
-Validation and limitations
-The Kathir-branded build passed a focused Linux CPython 3.13 regression suite (255 passed, 4 skipped). An identical SiO4 demonstration scene rendered before and after renaming produced identical pixel arrays. The VQkit protocol-1 integration check succeeded. Native desktop mouse interaction, Windows operation, optional GPU export and other untested workflows still require target-platform validation.
-The release contains 79 compiled native modules and two minimal Python launch/import stubs, rather than ordinary readable implementation files. This is not encryption and does not prevent reverse engineering.
-License and documentation
-VQViP retains its existing MIT license. Third-party licensing information is included in THIRD_PARTY_LICENSES.md; dependency-specific terms also apply. The binary release does not alter the rights granted by the MIT license.
-Official VQkit website and documentation: https://www.vqkit.com
-Related software: https://github.com/rajkamal3snu/VQkit
+
+VQViP and VQkit remain independently installable applications.
+
+## Validation and Limitations
+
+The compiled Linux release has undergone scientific regression and software integration testing.
+
+- 255 regression tests passed.
+- 4 tests skipped.
+- VQkit integration successfully verified.
+- Controlled scientific rendering consistency verified.
+
+Native graphical interactions, Windows executable operation, optional GPU export, and additional platform-specific workflows require further validation.
+
+The compiled Linux distribution contains native implementation modules rather than ordinary readable Python implementation files. Compilation does not prevent reverse engineering.
+
+## License
+
+VQViP retains its existing MIT license. Third-party software licensing information is provided in `THIRD_PARTY_LICENSES.md`. Dependency-specific licensing terms also apply.
+
+## Related Software and Documentation
+
+- VQkit official website: https://www.vqkit.com
+- VQkit GitHub repository: https://github.com/rajkamal3snu/VQkit
+
+---
+
+VQViP — An integrated platform for atomic structure visualization, electronic structure plotting, and scientific data analysis.
