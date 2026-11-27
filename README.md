@@ -164,18 +164,7 @@ python -m vqkit check-vqvip
 
 VQViP and VQkit remain independently installable applications.
 
-## Validation and Limitations
 
-The compiled Linux release has undergone scientific regression and software integration testing.
-
-- 255 regression tests passed.
-- 4 tests skipped.
-- VQkit integration successfully verified.
-- Controlled scientific rendering consistency verified.
-
-Native graphical interactions, Windows executable operation, optional GPU export, and additional platform-specific workflows require further validation.
-
-The compiled Linux distribution contains native implementation modules rather than ordinary readable Python implementation files. Compilation does not prevent reverse engineering.
 
 ## License
 
