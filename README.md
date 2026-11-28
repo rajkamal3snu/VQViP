@@ -170,6 +170,7 @@ VQViP and VQkit remain independently installable applications.
 
 VQViP retains its existing MIT license. Third-party software licensing information is provided in `THIRD_PARTY_LICENSES.md`. Dependency-specific licensing terms also apply.
 
+
 ## Related Software and Documentation
 
 - VQkit official website: https://www.vqkit.com
@@ -178,3 +179,4 @@ VQViP retains its existing MIT license. Third-party software licensing informati
 ---
 
 VQViP — An integrated platform for atomic structure visualization, electronic structure plotting, and scientific data analysis.
+https://www.vqvip.org/
