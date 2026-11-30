@@ -4,6 +4,8 @@
 
 VQViP is an independent scientific visualization and analysis platform developed for atomic-scale materials modeling, electronic structure analysis, and publication-quality scientific plotting. It provides an integrated graphical environment for visualizing and manipulating atomic structures, analyzing electronic structure properties, editing scientific plots, and generating publication-quality figures from VASP and Quantum ESPRESSO simulation data.
 
+VQViP is available for both Windows and Linux, including compatible high-performance computing (HPC) environments.
+
 VQViP can be used as a standalone desktop application or in combination with VQkit, providing a unified workflow for computational materials science.
 
 ## Key Features
@@ -63,63 +65,98 @@ Analytical orbital representations are schematic unless derived from calculated 
 
 ## Downloads
 
-VQViP installation packages are distributed through the GitHub Releases page.
+VQViP installation packages are distributed through the official website and GitHub Releases page.
 
-| Platform | Distribution | Status |
-|---|---|---|
-| Windows x64 | Standalone executable | Internal build generated; validation pending |
-| Linux x86_64 | Compiled Python wheel | Available |
-| macOS | Standalone application | Planned |
+| Platform | Distribution | Download Size | Status |
+|---|---|---|---|
+| Windows x64 | Portable ZIP | 119 MB | Available |
+| Linux x86_64 / HPC | Portable TAR.GZ | 145 MB | Available |
+| macOS | Standalone application | — | Under development |
+
+- [Official VQViP Website](https://www.vqvip.org/)
+- [Download VQViP](https://github.com/rajkamal3snu/VQViP/releases)
 
 ## Installation
 
-### Windows
+### Windows x64
 
-For the Windows portable distribution:
+**Installation package:**
 
-1. Download the Windows package from the Releases page when published.
-2. Extract the ZIP archive.
-3. Double-click `VQViP.exe` to launch the application.
+`VQViP-1.0-Windows-x64.zip`
 
-Keep the accompanying application files and `_internal` directory together with the executable.
+1. Download the Windows ZIP package from the GitHub Releases page.
+2. Extract the entire ZIP archive.
+3. Open the extracted VQViP folder.
+4. Double-click `VQViP.exe` to launch the application.
 
-The standalone distribution is designed to operate without a separate Python, pip, or Conda installation.
+The portable distribution is designed to operate without a separate Python, pip, or Conda installation.
 
-### Linux
+### Linux x86_64 / HPC
 
-The current Linux distribution is available as a compiled Python wheel:
+**Installation package:**
 
-`vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl`
+`VQViP-1.0-Linux-x86_64.tar.gz`
 
-System requirements:
+Download the Linux distribution from the GitHub Releases page.
 
-- Linux x86_64 with compatible runtime libraries.
-- CPython 3.13 and pip.
-- A graphical desktop environment and compatible Qt runtime.
-
-Install VQViP:
+Extract the archive:
 
 ```bash
-python -m pip install ./vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl
+tar -xzf VQViP-1.0-Linux-x86_64.tar.gz
 ```
 
-Check the installed version:
+Enter the extracted application directory:
 
 ```bash
-python -m vqvisual --version
+cd VQViP
 ```
 
 Launch VQViP:
 
 ```bash
-vqvip
+./vqvip
 ```
 
-To upgrade an existing installation whose dependencies are already satisfied:
+Check the application version:
 
 ```bash
-python -m pip install --force-reinstall --no-deps ./vqvisual-1.0-2-cp313-cp313-linux_x86_64.whl
+./vqvip --version
 ```
+
+Launch in safe mode:
+
+```bash
+./vqvip --safe-mode
+```
+
+The Linux distribution includes bundled application runtimes and scientific libraries.
+
+VQViP has been successfully launched on a CentOS 7 x86_64 HPC system with glibc 2.17. Compatibility with additional Linux distributions is subject to further validation.
+
+### HPC Graphical Environment
+
+For remote HPC systems, a working graphical connection is required to launch the VQViP graphical interface.
+
+Supported approaches include:
+
+- SSH with X11 forwarding.
+- Remote graphical desktop environments.
+- Local graphical sessions on Linux workstations.
+
+Windows users connecting to remote HPC systems require an appropriate X server for X11 graphical forwarding.
+
+### Installation Requirements
+
+Both portable distributions are designed for standalone operation on compatible operating systems.
+
+- No separate Python installation.
+- No pip or Conda installation.
+- No manual compilation.
+- No administrator or root privileges required.
+- No separate VQkit installation required for standalone operation.
+- No dedicated GPU required for native CPU rendering.
+
+**Important:** Keep the `_internal` directory and accompanying application files together with the executable.
 
 ## Software Dependencies
 
@@ -134,49 +171,59 @@ VQViP uses established scientific computing and graphical libraries, including:
 - PyYAML
 - openpyxl
 
+Required application libraries are bundled within the portable distributions.
+
 Optional visualization and GPU acceleration libraries are not required for native CPU rendering.
 
-Cython and C/C++ compilers are not required for normal installation of the compiled Linux distribution.
+Cython and C/C++ compilers are not required for normal installation or operation of the portable distributions.
 
 ## Command-Line Usage
+
+### Windows
+
+Launch the graphical application from PowerShell:
+
+```powershell
+.\VQViP.exe
+```
+
+Generate a structure image without launching the graphical interface:
+
+```powershell
+.\VQViP.exe render POSCAR --output structure.png
+```
+
+### Linux / HPC
 
 Launch the graphical application:
 
 ```bash
-vqvip
+./vqvip
 ```
 
 Generate a structure image without launching the graphical interface:
 
 ```bash
-vqvip render POSCAR --output structure.png
+./vqvip render POSCAR --output structure.png
 ```
 
 ## Integration with VQkit
 
 VQViP v1.0 is compatible with VQkit v1.5 build 2, enabling an integrated workflow for simulation preparation, post-processing, visualization, and scientific analysis.
 
-Install both Python distributions in the same environment to verify their integration:
-
-```bash
-python -m vqkit check-vqvip
-```
-
-VQViP and VQkit remain independently installable applications.
-
-
+VQViP and VQkit remain independently installable applications. VQkit is not required for standalone VQViP operation.
 
 ## License
 
 VQViP retains its existing MIT license. Third-party software licensing information is provided in `THIRD_PARTY_LICENSES.md`. Dependency-specific licensing terms also apply.
 
-
 ## Related Software and Documentation
 
-- VQkit official website: https://www.vqkit.com
+- VQViP official website: https://www.vqvip.org/
+- VQViP GitHub Releases: https://github.com/rajkamal3snu/VQViP/releases
+- VQkit official website: https://www.vqkit.com/
 - VQkit GitHub repository: https://github.com/rajkamal3snu/VQkit
 
 ---
 
 VQViP — An integrated platform for atomic structure visualization, electronic structure plotting, and scientific data analysis.
-https://www.vqvip.org/
